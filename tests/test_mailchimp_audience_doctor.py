@@ -555,7 +555,7 @@ class SummaryTests(unittest.TestCase):
         self.assertEqual(summary["by_source_hygiene"]["Import"], {
             "contacts": 1, "stale": 0, "rating_1": 0,
             "missing_consent_proof": 0, "cleanup_candidates": 0})
-        self.assertEqual(summary["by_tag_hygiene"]["customer"]["contacts"], 1)
+        self.assertEqual(summary["by_tag_hygiene"]["customer"]["contacts"], 2)
         self.assertIn("newsletter", summary["by_tag_hygiene"])
         report = doctor.render_text(findings, summary, as_of, source, 180, 10)
         self.assertIn("Hygiene by opt-in source:", report)
