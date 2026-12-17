@@ -1,0 +1,9 @@
+Email Address,First Name,Last Name,Phone Number,Birthday,Email Marketing Status,VIP,Email Type,Language,Member Rating,Opt-in Date,Opt-in Source,Date Added,Last Updated,Tags
+alice@acme.example.com,Alice,Anderson,+1 415 555 0132,03/14,Subscribed,No,html,en,4,2026-03-02,Website form,2026-03-02,2026-12-09,newsletter; customer
+bob.smith@gmail.com,Bob,Smith,+1 212 555 0147,07/02,Subscribed,Yes,html,en,5,2026-04-11,Checkout,2026-04-11,2026-12-08,newsletter; vip-customer
+carol@gamma.example.com,Carol,Clark,+44 20 7946 0958,11/30,Subscribed,No,html,en,3,2026-05-20,Website form,2026-05-20,2026-12-07,newsletter
+dave@delta.example.com,Dave,Davis,+1 312 555 0119,01/25,Subscribed,No,html,en,4,2026-06-15,Checkout,2026-06-15,2026-12-06,customer; repeat-buyer
+erin@yahoo.com,Erin,Evans,+1 206 555 0175,09/09,Subscribed,No,html,en,4,2026-07-01,Landing page,2026-07-01,2026-12-05,newsletter; lead
+frank@zeta.example.com,Frank,Foster,+61 2 5550 1234,05/17,Subscribed,No,html,en,3,2026-08-19,Website form,2026-08-19,2026-12-04,lead
+grace@eta.example.com,Grace,Green,+1 646 555 0120,12/01,Subscribed,No,html,en,5,2026-09-23,Checkout,2026-09-23,2026-12-10,customer; repeat-buyer
+henry@theta.example.com,Henry,Hill,+1 503 555 0166,06/21,Subscribed,No,html,en,4,2026-10-05,Landing page,2026-10-05,2026-12-03,newsletter

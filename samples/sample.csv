@@ -1,0 +1,25 @@
+Email Address,First Name,Last Name,Phone Number,Birthday,Email Marketing Status,VIP,Email Type,Language,Member Rating,Opt-in Date,Opt-in Source,Date Added,Last Updated,Tags
+alice@acme.example.com,Alice,Anderson,+1 415 555 0132,03/14,Subscribed,No,html,en,4,2026-03-02,Website form,2026-03-02,2026-12-09,newsletter; customer
+not-an-email,Bad,Row,+1 415 555 0133,03/14,Subscribed,No,html,en,4,2026-06-01,Import,2026-06-01,2026-12-01,lead
+bob@gmial.com,Bob,Brown,+1 212 555 0147,03/14,Subscribed,No,html,en,3,2026-08-01,Website form,2026-08-01,2026-12-02,Newsletter
+CAROL@gamma.example.com,Carol,Clark,+1 312 555 0119,03/14,Subscribed,No,html,en,4,2026-05-20,Website form,2026-05-20,2026-12-01,newsletter
+carol@gamma.example.com,Carol,Clark,+1 312 555 0199,03/14,Subscribed,No,html,en,4,2026-05-21,Website form,2026-05-21,2026-12-01,newsletter
+dave@delta.example.com,Dave,Davis,+1 206 555 0175,03/14,Subscribed,No,html,en,4,2026-06-15,Checkout,2026-06-15,2026-12-06,customer
+dave+shop@delta.example.com,Dave,Davis,+1 206 555 0176,03/14,Subscribed,No,html,en,4,2026-06-16,Checkout,2026-06-16,2026-12-06,customer
+,No,Email,+1 646 555 0120,03/14,Subscribed,No,html,en,4,2026-07-01,Import,2026-07-01,2026-12-03,lead
+cleaned@epsilon.example.com,Clara,Cleaned,+1 503 555 0166,03/14,Cleaned,No,html,en,,2025-05-01,Import,2025-05-01,2025-06-01,lead
+gone@zeta.example.com,Gwen,Gone,+44 20 7946 0958,03/14,Unsubscribed,Yes,html,en,2,2025-08-01,Website form,2025-08-01,2026-11-01,newsletter
+archived@eta.example.com,Archie,Archived,+61 2 5550 1234,03/14,Archived,No,html,en,,2024-03-01,Import,2024-03-01,2024-04-01,lead
+nonsub@theta.example.com,Nina,Nonsub,+1 415 555 0140,03/14,Non-subscribed,No,html,en,,,Checkout,2026-09-09,2026-12-02,customer
+temp@mailinator.com,Temp,User,+1 212 555 0150,03/14,Subscribed,No,html,en,3,2026-08-15,Landing page,2026-08-15,2026-12-01,newsletter
+info@iota.example.com,,,+1 312 555 0125,03/14,Subscribed,No,html,en,3,2026-09-01,Import,2026-09-01,2026-12-03,
+stale@kappa.example.com,Stella,Stale,+1 206 555 0180,03/14,Subscribed,No,html,en,2,2025-01-10,Website form,2025-01-10,2025-02-01,newsletter
+quiet@lambda.example.com,Quinn,Quiet,+1 646 555 0130,03/14,Subscribed,No,html,en,1,2026-03-14,Checkout,2026-03-14,2026-12-04,customer
+test@example.com,Test,Tester,+1 503 555 0170,03/14,Subscribed,No,html,en,3,2026-10-10,Import,2026-10-10,2026-12-05,lead
+noconsent@mu.example.com,Nora,Noconsent,+44 20 7946 0960,03/14,Subscribed,No,html,en,4,,,2026-10-02,2026-12-06,lead
+vip@nu.example.com,Vera,Vip,+61 2 5550 1240,03/14,Subscribed,Yes,html,en,2,2026-04-20,Checkout,2026-04-20,2026-12-05,customer
+texty@xi.example.com,Tess,Text,+1 415 555 0155,03/14,Subscribed,No,text,xx,4,2026-11-01,Landing page,2026-11-01,2026-12-10,lead
+grace@omicron.example.com,Grace,Green,+1 212 555 0160,03/14,Subscribed,Yes,html,en,5,2026-09-23,Checkout,2026-09-23,2026-12-10,customer; repeat-buyer
+henry@pi.example.com,Henry,Hill,+1 312 555 0135,03/14,Subscribed,No,html,en,9,2026-10-05,Landing page,2026-10-05,2026-12-03,newsletter
+henry2@pi.example.com,Henry,Hill,+1 312 555 0135,03/14,Subscribed,No,html,en,4,2026-10-06,Landing page,2026-10-06,2026-12-03,newsletter
+extra@rho.example.com,Extra,Cells,+1 206 555 0190,03/14,Subscribed,No,html,en,4,2026-11-11,Import,2026-11-11,2026-12-09,lead,unexpected

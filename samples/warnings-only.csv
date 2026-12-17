@@ -1,0 +1,9 @@
+Email Address,First Name,Last Name,Phone Number,Birthday,Email Marketing Status,VIP,Email Type,Language,Member Rating,Opt-in Date,Opt-in Source,Date Added,Last Updated,Tags
+bob@gmial.com,Bob,Brown,+1 212 555 0147,03/14,Subscribed,No,html,en,3,2026-08-01,Website form,2026-08-01,2026-12-02,Newsletter
+temp@mailinator.com,Temp,User,+1 312 555 0119,03/14,Subscribed,No,html,en,3,2026-08-15,Landing page,2026-08-15,2026-12-01,newsletter
+info@acme.example.com,,,+1 415 555 0132,03/14,Subscribed,No,html,en,3,2026-09-01,Import,2026-09-01,2026-12-03,
+stale@delta.example.com,Stella,Stale,+1 206 555 0175,03/14,Subscribed,No,html,en,2,2025-01-10,Website form,2025-01-10,2025-02-01,newsletter
+quiet@epsilon.example.com,Quinn,Quiet,+1 646 555 0120,03/14,Subscribed,No,html,en,1,2026-03-14,Checkout,2026-03-14,2026-12-04,customer
+vip@zeta.example.com,Vera,Vip,+1 503 555 0166,03/14,Subscribed,Yes,html,en,2,2026-04-20,Checkout,2026-04-20,2026-12-05,customer
+noconsent@eta.example.com,Nora,Noconsent,+44 20 7946 0958,03/14,Subscribed,No,html,en,4,,,2026-10-02,2026-12-06,lead
+texty@theta.example.com,Tess,Text,+61 2 5550 1234,03/14,Subscribed,No,text,xx,4,2026-11-01,Landing page,2026-11-01,2026-12-10,lead
