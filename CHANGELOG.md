@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+* Add hygiene breakdowns by opt-in source and top tag for contacts,
+  stale subscribers, rating-1 subscribers, missing consent proof
+  and cleanup candidates. JSON keys are emitted only when the
+  corresponding optional CSV column exists; text reports show
+  the same breakdowns.
+* Add coverage for two sources, tag breakdowns and absent columns.
+
+
 ## 1.0.0 - 2026-12-17
 
 Initial release.

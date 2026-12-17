@@ -542,6 +542,36 @@ class SummaryTests(unittest.TestCase):
         self.assertIn("No findings", text)
 
 
+    def test_hygiene_breakdown_by_source_and_tag(self):
+        findings, contacts, as_of, source, _ = run_audit(
+            {"Opt-in Source": "Website form", "Member Rating": "1",
+             "Last Updated": "2025-01-01", "Opt-in Date": ""},
+            {"Opt-in Source": "Import", "Member Rating": "3",
+             "Last Updated": "2026-12-09", "Tags": "customer"})
+        summary = doctor.summarise(findings, contacts, set(doctor.map_headers(HEADERS)))
+        self.assertEqual(summary["by_source_hygiene"]["Website form"], {
+            "contacts": 1, "stale": 1, "rating_1": 1,
+            "missing_consent_proof": 1, "cleanup_candidates": 1})
+        self.assertEqual(summary["by_source_hygiene"]["Import"], {
+            "contacts": 1, "stale": 0, "rating_1": 0,
+            "missing_consent_proof": 0, "cleanup_candidates": 0})
+        self.assertEqual(summary["by_tag_hygiene"]["customer"]["contacts"], 1)
+        self.assertIn("newsletter", summary["by_tag_hygiene"])
+        report = doctor.render_text(findings, summary, as_of, source, 180, 10)
+        self.assertIn("Hygiene by opt-in source:", report)
+        self.assertIn("Hygiene by top tag:", report)
+
+    def test_hygiene_breakdowns_omitted_without_optional_columns(self):
+        mapping = doctor.map_headers(["Email Address", "Email Marketing Status"])
+        findings, contacts, *_ = doctor.audit(
+            [(2, {"Email Address": "alice@example.com",
+                  "Email Marketing Status": "Subscribed"})],
+            mapping, as_of=date(2026, 12, 10))
+        summary = doctor.summarise(findings, contacts, set(mapping))
+        self.assertNotIn("by_source_hygiene", summary)
+        self.assertNotIn("by_tag_hygiene", summary)
+
+
 class CliTests(unittest.TestCase):
     def write_csv(self, rows, headers=HEADERS):
         handle = tempfile.NamedTemporaryFile(
