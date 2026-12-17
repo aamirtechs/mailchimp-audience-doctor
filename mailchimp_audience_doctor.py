@@ -321,6 +321,7 @@ def audit(rows, mapping, stale_days=180, bulk_threshold=10, as_of=None):
             "row": row_no, "email": email, "contact": contact,
             "status": status, "vip": bool(vip), "rating": rating,
             "tags": tags, "cleanup_reasons": [],
+            "missing_consent_proof": False,
         }
         contacts.append(info)
 
@@ -565,6 +566,14 @@ def audit(rows, mapping, stale_days=180, bulk_threshold=10, as_of=None):
             add("warning", "missing_optin_date", row_no, contact,
                 "subscribed with no opt-in date, so consent cannot be proved from this export",
                 "keep the signup proof with the contact; imported lists without it are a compliance risk")
+        missing_consent_proof = (
+            status == "subscribed"
+            and (
+                ("optin_date" in present and not dates["optin_date"][0])
+                or ("optin_source" in present and not cell(row, "optin_source"))
+            )
+        )
+        info["missing_consent_proof"] = missing_consent_proof
         if status == "subscribed" and "optin_source" in present and not cell(row, "optin_source"):
             add("warning", "missing_optin_source", row_no, contact,
                 "subscribed with no opt-in source recorded",
@@ -655,9 +664,42 @@ def summarise(findings, contacts, present):
     for c in contacts:
         for tag in {t.lower() for t in c["tags"]}:
             by_tag[tag] += 1
+    def hygiene_counts(group):
+        return {
+            "contacts": len(group),
+            "stale": sum(1 for c in group if "stale_subscriber" in c["cleanup_reasons"]),
+            "rating_1": sum(1 for c in group if c["rating"] == 1),
+            "missing_consent_proof": sum(1 for c in group if c["missing_consent_proof"]),
+            "cleanup_candidates": sum(
+                1 for c in group
+                if c["cleanup_reasons"] and not (c["vip"] and c["status"] == "subscribed")
+            ),
+        }
+
+    by_source_hygiene = None
+    if "optin_source" in present:
+        source_groups = defaultdict(list)
+        for contact in contacts:
+            source_groups[contact["source"] or "(blank)"].append(contact)
+        by_source_hygiene = {
+            name: hygiene_counts(group)
+            for name, group in sorted(source_groups.items())
+        }
+
+    by_tag_hygiene = None
+    if "tags" in present:
+        tag_groups = defaultdict(list)
+        for contact in contacts:
+            for tag in {value.lower() for value in contact["tags"]}:
+                tag_groups[tag].append(contact)
+        by_tag_hygiene = {
+            name: hygiene_counts(tag_groups[name])
+            for name in sorted(tag_groups, key=lambda value: (-len(tag_groups[value]), value))[:10]
+        }
+
     top_domains = Counter(c["domain"] or "(none)" for c in contacts)
     top_fixes = Counter(f.code for f in findings)
-    return {
+    summary = {
         "contacts": total,
         "health_score": health,
         "errors": errors,
@@ -679,6 +721,11 @@ def summarise(findings, contacts, present):
         "top_domains": dict(sorted(top_domains.items(), key=lambda kv: (-kv[1], kv[0]))[:5]),
         "top_fixes": dict(sorted(top_fixes.items(), key=lambda kv: (-kv[1], kv[0]))[:5]),
     }
+    if by_source_hygiene is not None:
+        summary["by_source_hygiene"] = by_source_hygiene
+    if by_tag_hygiene is not None:
+        summary["by_tag_hygiene"] = by_tag_hygiene
+    return summary
 
 
 def pct(part, whole):
@@ -728,6 +775,21 @@ def render_text(findings, summary, as_of_date, as_of_source, stale_days,
         lines.append("Top tags:")
         for tag, count in summary["top_tags"].items():
             lines.append("  %s: %d" % (tag, count))
+    for key, heading in (
+        ("by_source_hygiene", "Hygiene by opt-in source:"),
+        ("by_tag_hygiene", "Hygiene by top tag:"),
+    ):
+        groups = summary.get(key)
+        if groups:
+            lines.append("")
+            lines.append(heading)
+            lines.append("  Group | Contacts | Stale | Rating 1 | Missing consent | Cleanup")
+            for name, counts in groups.items():
+                lines.append("  %s | %d | %d | %d | %d | %d" % (
+                    name, counts["contacts"], counts["stale"],
+                    counts["rating_1"], counts["missing_consent_proof"],
+                    counts["cleanup_candidates"]))
+
     lines.append("")
     lines.append("Top domains:")
     for domain, count in summary["top_domains"].items():
